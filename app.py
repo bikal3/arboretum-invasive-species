@@ -10,7 +10,7 @@ SPECIES_META = {
     'OB': {
         'name': 'Oriental Bittersweet',
         'latin': 'Celastrus orbiculatus',
-        'color': '#c0392b',
+        'color': '#8c2a1c',
         'map_image': 'OBLayout.jpg',
         'management': (
             'Shade is one of the most powerful non-chemical tools. Promoting or planting '
@@ -24,7 +24,7 @@ SPECIES_META = {
     'BB': {
         'name': 'Burning Bush',
         'latin': 'Euonymus alatus',
-        'color': '#e74c3c',
+        'color': '#c4532f',
         'map_image': 'BBLayout.jpg',
         'management': (
             'Mechanical removal is usually the preferred control method. Seedlings and small '
@@ -38,7 +38,7 @@ SPECIES_META = {
     'JK': {
         'name': 'Japanese Knotweed',
         'latin': 'Fallopia japonica',
-        'color': '#e67e22',
+        'color': '#d08a2a',
         'map_image': 'JKLayout.jpg',
         'management': (
             'Effective control requires long-term persistence. Mowing or cutting patches every '
@@ -52,7 +52,7 @@ SPECIES_META = {
     'NM': {
         'name': 'Norway Maple',
         'latin': 'Acer platanoides',
-        'color': '#f39c12',
+        'color': '#9c8a3a',
         'map_image': 'NMLayout.jpg',
         'management': (
             'Small seedlings and saplings are good candidates for mechanical control. Young '
@@ -65,7 +65,7 @@ SPECIES_META = {
     'O': {
         'name': 'Other Invasives',
         'latin': '',
-        'color': '#95a5a6',
+        'color': '#8a8f86',
         'map_image': None,
         'management': 'Monitor and remove as identified using species-appropriate methods.',
     },
