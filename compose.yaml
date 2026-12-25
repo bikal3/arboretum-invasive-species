@@ -1,0 +1,6 @@
+services:
+  arbo:
+    build: .
+    ports:
+      - "30080:8000"
+    restart: unless-stopped
