@@ -2,6 +2,8 @@
 
 An interactive web showcase of a GIS-based invasive plant survey conducted at the Hadwen Arboretum, Worcester MA. Built as a portfolio piece presenting the research as a narrative story with interactive charts and new computed analyses.
 
+**Live site:** https://invasive-species.bikal3.com.np
+
 **Team:** Annan Shrestha · Bikal Shrestha · Nathan Clark  
 **Sponsor:** Professor John Rogan · Clark University · 2024
 
