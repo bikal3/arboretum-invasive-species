@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mapping Invasive Plants — Hadwen Arboretum</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"
           integrity="sha256-s4B2di9zY7yekStouOA0gmeY213ya7YfAA7C56MTe8c="
@@ -14,42 +17,43 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
+    <canvas class="hero-grid" id="heroGrid" aria-hidden="true"></canvas>
     <div class="hero-inner">
-      <p class="hero-kicker">Clark University &middot; Hadwen Arboretum &middot; 2024</p>
+      <p class="hero-kicker"><span>Field Survey</span> Clark University &middot; Hadwen Arboretum &middot; 2024</p>
       <h1 class="hero-title">Mapping Invasive Plant Distribution</h1>
       <p class="hero-authors">Annan Shrestha &middot; Bikal Shrestha &middot; Nathan Clark</p>
-      <p class="hero-sponsor">Sponsor: Professor John Rogan</p>
-      <div class="hero-stats">
+      <p class="hero-sponsor">Sponsor &mdash; Professor John Rogan</p>
+      <dl class="hero-stats">
         <div class="stat-card">
-          <span class="stat-number" data-target="{{ stats.invasive_pct }}" data-suffix="%">0%</span>
-          <span class="stat-label">Invasive Coverage</span>
+          <dt class="stat-label">Invasive coverage</dt>
+          <dd class="stat-number" data-target="{{ stats.invasive_pct }}" data-suffix="%">0%</dd>
         </div>
         <div class="stat-card">
-          <span class="stat-number" data-target="{{ stats.total_cells }}" data-suffix="">0</span>
-          <span class="stat-label">Survey Cells (2m&times;2m)</span>
+          <dt class="stat-label">Survey cells, 2m&times;2m</dt>
+          <dd class="stat-number" data-target="{{ stats.total_cells }}" data-suffix="">0</dd>
         </div>
         <div class="stat-card">
-          <span class="stat-number" data-target="4" data-suffix="">0</span>
-          <span class="stat-label">Invasive Species</span>
+          <dt class="stat-label">Invasive species</dt>
+          <dd class="stat-number" data-target="4" data-suffix="">0</dd>
         </div>
         <div class="stat-card">
-          <span class="stat-number" data-target="26" data-suffix="">0</span>
-          <span class="stat-label">Acres Surveyed</span>
+          <dt class="stat-label">Acres surveyed</dt>
+          <dd class="stat-number" data-target="26" data-suffix="">0</dd>
         </div>
-      </div>
-      <div class="hero-scroll-hint">&#x25BC; scroll to explore</div>
+      </dl>
     </div>
+    <a class="hero-scroll-hint" href="#problem">Scroll to explore <span aria-hidden="true">&darr;</span></a>
   </section>
 
   <!-- STICKY NAV -->
   <nav class="sticky-nav" id="sticky-nav" aria-label="Page sections">
-    <span class="nav-brand">Hadwen Invasive Map</span>
+    <span class="nav-brand">Hadwen <em>Invasive</em> Map</span>
     <div class="nav-links">
-      <a href="#problem">Problem</a>
-      <a href="#survey">Survey</a>
-      <a href="#findings">Findings</a>
-      <a href="#analysis">Analysis</a>
-      <a href="#action">Action</a>
+      <a href="#problem"><span>01</span>Problem</a>
+      <a href="#survey"><span>02</span>Survey</a>
+      <a href="#findings"><span>03</span>Findings</a>
+      <a href="#analysis"><span>04</span>Analysis</a>
+      <a href="#action"><span>05</span>Action</a>
     </div>
   </nav>
 
@@ -57,11 +61,16 @@
 
   <!-- CH 1: THE PROBLEM -->
   <section class="chapter" id="problem">
-    <div class="chapter-label" style="color:#c0392b;">Chapter 1</div>
-    <h2 class="chapter-title" style="border-left-color:#c0392b;">The Problem</h2>
+    <header class="chapter-head">
+      <span class="chapter-num" aria-hidden="true">01</span>
+      <div>
+        <p class="chapter-label">Chapter 1</p>
+        <h2 class="chapter-title">The Problem</h2>
+      </div>
+    </header>
     <div class="two-col">
       <div class="prose">
-        <p>The Hadwen Arboretum is a 26-acre urban forest owned by Clark University that provides
+        <p class="lede">The Hadwen Arboretum is a 26-acre urban forest owned by Clark University that provides
         important habitat, teaching space, and recreation for the surrounding community. Like many
         New England woodlands, it is increasingly impacted by invasive plants that outcompete
         native species and alter ecosystem processes.</p>
@@ -73,8 +82,8 @@
         student- and faculty-led efforts have sought to restore the arboretum's educational
         mission while improving ecological health.</p>
       </div>
-      <div class="species-list-card">
-        <h3>Invasive Species Tracked</h3>
+      <aside class="species-list-card">
+        <h3>Species tracked</h3>
         <ul>
           {% for s in card_species %}
           <li>
@@ -83,17 +92,23 @@
               <span class="species-item-name">{{ s.name }}</span>
               <span class="species-item-latin">{{ s.latin }}</span>
             </div>
+            <span class="species-item-code">{{ s.code }}</span>
           </li>
           {% endfor %}
         </ul>
-      </div>
+      </aside>
     </div>
   </section>
 
   <!-- CH 2: THE SURVEY -->
   <section class="chapter chapter-alt" id="survey">
-    <div class="chapter-label" style="color:#e67e22;">Chapter 2</div>
-    <h2 class="chapter-title" style="border-left-color:#e67e22;">The Survey Method</h2>
+    <header class="chapter-head">
+      <span class="chapter-num" aria-hidden="true">02</span>
+      <div>
+        <p class="chapter-label">Chapter 2</p>
+        <h2 class="chapter-title">The Survey Method</h2>
+      </div>
+    </header>
     <div class="survey-stats">
       <div class="survey-stat">
         <span class="survey-stat-value">2m &times; 2m</span>
@@ -104,7 +119,7 @@
         <span class="survey-stat-label">Total cells surveyed</span>
       </div>
       <div class="survey-stat">
-        <span class="survey-stat-value">0 &ndash; 3</span>
+        <span class="survey-stat-value">0&ndash;3</span>
         <span class="survey-stat-label">Density scale</span>
       </div>
       <div class="survey-stat">
@@ -113,23 +128,23 @@
       </div>
     </div>
     <div class="density-legend">
-      <h3>Density Scale</h3>
+      <h3>Density scale</h3>
       <div class="legend-items">
         <div class="legend-item">
-          <span class="legend-swatch" style="background:#ffffff;border:1px solid #ccc;"></span>
-          <span>0 &mdash; Absent</span>
+          <span class="legend-swatch" style="background:transparent;"></span>
+          <span><b>0</b> Absent</span>
         </div>
         <div class="legend-item">
-          <span class="legend-swatch" style="background:#ffb3b3;"></span>
-          <span>1 &mdash; Low</span>
+          <span class="legend-swatch" style="background:#ebb9a4;"></span>
+          <span><b>1</b> Low</span>
         </div>
         <div class="legend-item">
-          <span class="legend-swatch" style="background:#ff6666;"></span>
-          <span>2 &mdash; Moderate</span>
+          <span class="legend-swatch" style="background:#cf6f4f;"></span>
+          <span><b>2</b> Moderate</span>
         </div>
         <div class="legend-item">
-          <span class="legend-swatch" style="background:#c0392b;"></span>
-          <span>3 &mdash; High / Dominant</span>
+          <span class="legend-swatch" style="background:#8c2a1c;"></span>
+          <span><b>3</b> High / dominant</span>
         </div>
       </div>
     </div>
@@ -137,32 +152,37 @@
 
   <!-- CH 3: FINDINGS -->
   <section class="chapter" id="findings">
-    <div class="chapter-label" style="color:#4a7c59;">Chapter 3</div>
-    <h2 class="chapter-title" style="border-left-color:#4a7c59;">The Findings</h2>
+    <header class="chapter-head">
+      <span class="chapter-num" aria-hidden="true">03</span>
+      <div>
+        <p class="chapter-label">Chapter 3</p>
+        <h2 class="chapter-title">The Findings</h2>
+      </div>
+    </header>
 
     <div class="charts-overview">
-      <div class="chart-wrapper">
-        <h3>Species Composition</h3>
+      <figure class="chart-wrapper">
+        <h3>Species composition</h3>
         <p class="chart-sub">Share of invasive area by species</p>
         <canvas id="speciesCompositionChart"></canvas>
-      </div>
-      <div class="chart-wrapper">
-        <h3>Overall Coverage</h3>
+      </figure>
+      <figure class="chart-wrapper">
+        <h3>Overall coverage</h3>
         <p class="chart-sub">{{ stats.invasive_pct }}% of the arboretum has invasives</p>
         <canvas id="overallCoverageChart"></canvas>
-      </div>
+      </figure>
     </div>
 
-    <h3 class="section-subheading">Per-Species Breakdown</h3>
+    <h3 class="section-subheading">Per-species breakdown</h3>
     <div class="species-cards">
       {% for s in card_species %}
-      <div class="species-card fade-in-up">
-        <div class="species-card-header" style="background:{{ s.color }};">
+      <article class="species-card fade-in-up" style="--species:{{ s.color }};">
+        <div class="species-card-header">
+          <span class="species-card-code">{{ s.code }}</span>
           <div>
-            <span class="species-card-code">{{ s.code }}</span>
             <span class="species-card-name">{{ s.name }}</span>
+            <span class="species-card-latin">{{ s.latin }}</span>
           </div>
-          <span class="species-card-latin">{{ s.latin }}</span>
         </div>
         <div class="species-card-body">
           {% if s.map_image %}
@@ -176,33 +196,39 @@
             </div>
             <div class="species-stat">
               <span class="species-stat-val">{{ s.avg_density }}</span>
-              <span class="species-stat-lbl">Avg Density</span>
+              <span class="species-stat-lbl">Avg density</span>
             </div>
             <div class="species-stat">
               <span class="species-stat-val">{{ "{:,}".format(s.cells_present) }}</span>
-              <span class="species-stat-lbl">Cells Present</span>
+              <span class="species-stat-lbl">Cells present</span>
             </div>
           </div>
           <div class="density-bar-wrapper">
             <canvas id="densityBar_{{ s.code }}" height="80"></canvas>
           </div>
           <details class="management-details">
-            <summary>Management Approach</summary>
+            <summary>Management approach</summary>
             <p class="management-text">{{ s.management }}</p>
           </details>
         </div>
-      </div>
+      </article>
       {% endfor %}
     </div>
   </section>
 
   <!-- CH 4: ANALYSIS -->
   <section class="chapter chapter-alt" id="analysis">
-    <div class="chapter-label" style="color:#8e44ad;">Chapter 4 &middot; New Analysis</div>
-    <h2 class="chapter-title" style="border-left-color:#8e44ad;">Deeper Insights</h2>
+    <header class="chapter-head">
+      <span class="chapter-num" aria-hidden="true">04</span>
+      <div>
+        <p class="chapter-label">Chapter 4 &middot; New analysis</p>
+        <h2 class="chapter-title">Deeper Insights</h2>
+      </div>
+    </header>
 
     <div class="analysis-block fade-in-up">
-      <h3>&#127919; Species Threat Index</h3>
+      <p class="analysis-tag">Fig. 4.1</p>
+      <h3>Species Threat Index</h3>
       <p>A composite 0&ndash;100 score combining coverage (40%), average density (40%), and
       high-density cell count (20%). Higher score = greater ecological threat to the arboretum.</p>
       <div class="chart-wrapper-wide">
@@ -211,8 +237,9 @@
     </div>
 
     <div class="analysis-block fade-in-up">
-      <h3>&#127777;&#65039; Severity Heatmap</h3>
-      <p>Color intensity scales from white (low) to dark red (high) within each column.</p>
+      <p class="analysis-tag">Fig. 4.2</p>
+      <h3>Severity Heatmap</h3>
+      <p>Color intensity scales from blank (low) to deep red (high) within each column.</p>
       <div class="table-scroll">
         <table class="heatmap-table">
           <thead>
@@ -244,7 +271,8 @@
     </div>
 
     <div class="analysis-block fade-in-up">
-      <h3>&#9874;&#65039; Management Effort Estimator</h3>
+      <p class="analysis-tag">Fig. 4.3</p>
+      <h3>Management Effort Estimator</h3>
       <p>Relative removal effort: cells present &times; average density &times; difficulty
       multiplier (JK=1.5 rhizome system, OB=1.4 vine regrowth, BB=1.0, NM=0.9, Other=0.8).
       Normalized to the highest-effort species.</p>
@@ -256,21 +284,24 @@
 
   <!-- CH 5: ACTION -->
   <section class="chapter chapter-dark" id="action">
-    <div class="chapter-label" style="color:#a8d5a2;">Chapter 5</div>
-    <h2 class="chapter-title" style="border-left-color:#a8d5a2; color:white;">
-      Recommendations &amp; Action
-    </h2>
-    <p class="chapter-body-text" style="color:#d4edda;">
+    <header class="chapter-head">
+      <span class="chapter-num" aria-hidden="true">05</span>
+      <div>
+        <p class="chapter-label">Chapter 5</p>
+        <h2 class="chapter-title">Recommendations &amp; Action</h2>
+      </div>
+    </header>
+    <p class="chapter-body-text">
       Focus management on high-density patches of oriental bittersweet, burning bush, knotweed,
       and Norway maple, especially along edges, trails, and disturbed areas.
     </p>
-    <ul class="action-list">
-      <li>&#127919; Focus on high-density patches near trails and edges first</li>
-      <li>&#9874;&#65039; Use mechanical removal (hand-pull after rain) for burning bush and small Norway maple</li>
-      <li>&#128167; Apply herbicide (triclopyr / glyphosate) for dense oriental bittersweet and knotweed stands</li>
-      <li>&#127807; Pair removal with native tree and understory planting to suppress regrowth</li>
-      <li>&#128269; Continue 2m &times; 2m grid monitoring to track treatment success and detect new invasions</li>
-    </ul>
+    <ol class="action-list">
+      <li><span><b>Prioritise</b> high-density patches near trails and edges first</span></li>
+      <li><span><b>Pull</b> burning bush and small Norway maple by hand after rain</span></li>
+      <li><span><b>Treat</b> dense oriental bittersweet and knotweed stands with triclopyr / glyphosate</span></li>
+      <li><span><b>Replant</b> native trees and understory to suppress regrowth</span></li>
+      <li><span><b>Monitor</b> with the 2m &times; 2m grid to track treatment success and catch new invasions</span></li>
+    </ol>
   </section>
 
   <!-- FOOTER -->
@@ -280,7 +311,7 @@
     <p>
       <a href="https://github.com/bikal3/arboretum-invasive-species"
          target="_blank" rel="noopener noreferrer" class="github-link">
-        &#128279; View on GitHub
+        View on GitHub &nearr;
       </a>
     </p>
     <p class="attribution">Map data: Esri, Vantor, Airbus DS, USGS, NGA, NASA, CGIAR,
