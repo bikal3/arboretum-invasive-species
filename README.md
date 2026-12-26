@@ -4,7 +4,7 @@ An interactive web showcase of a GIS-based invasive plant survey conducted at th
 
 **Live site:** https://invasive-species.bikal3.com.np
 
-**Team:** Annan Shrestha · Bikal Shrestha · Nathan Clark  
+**Team:** [Annan Shrestha](https://www.linkedin.com/in/annan-shrestha/) · [Bikal Shrestha](https://bikal3.com.np/) · [Nathan Clark](https://www.linkedin.com/in/nathan-clark-7a705a448/)  
 **Sponsor:** Professor John Rogan · Clark University · 2024
 
 ---

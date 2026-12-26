@@ -468,6 +468,8 @@ em { font-style: italic; }
 .attribution { font-size: 10.5px; color: rgba(167, 176, 138, 0.45); max-width: 760px; margin: 12px auto 0; line-height: 1.7; }
 .github-link { color: #e9a27c; border-bottom: 1px solid currentColor; transition: color 0.2s; }
 .github-link:hover { color: var(--paper); }
+.author-link { border-bottom: 1px solid rgba(233, 162, 124, 0.5); transition: color 0.2s, border-color 0.2s; }
+.author-link:hover { color: #e9a27c; border-color: currentColor; }
 
 /* Scroll animation */
 .fade-in-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
