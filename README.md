@@ -75,11 +75,24 @@ pytest tests/test_app.py -v
 
 ---
 
+## Deployment
+
+The site is served as static files from GitHub Pages. Every push to `main` runs the tests, renders the Flask page with `build.py`, and publishes `dist/` (see `.github/workflows/pages.yml`).
+
+```bash
+# Build and preview the static site locally
+python build.py
+python -m http.server -d dist
+```
+
+---
+
 ## Project Structure
 
 ```
 arboretum-invasive-species/
 ├── app.py                  # Flask app — data loading, analysis, route
+├── build.py                # Renders the page to static files in dist/
 ├── templates/
 │   └── index.html          # Single-page Jinja2 template
 ├── static/
